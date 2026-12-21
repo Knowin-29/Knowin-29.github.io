@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KnowinRouter · 具身问答评测</title>
+<style>
+:root{--g:#215f50;--fg:#1e3030;--mut:#566970;--line:#d9e2e0;--warn:#805c1f;--bg:#f5f8f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--g);text-underline-offset:3px}header{background:white;border-bottom:1px solid var(--line)}nav,main{max-width:1340px;margin:auto;padding:0 26px}nav,.line,.head,.tools,.tabs,.ctrl{display:flex;align-items:center;gap:18px;flex-wrap:wrap}nav{min-height:60px}nav strong{font-size:20px;letter-spacing:-.6px}nav a{text-decoration:none}nav a:first-of-type{font-weight:650;border-bottom:2px solid var(--g);padding:6px 0}.last{margin-left:auto}main{padding-bottom:32px}
+.bar{background:#f6f2e6;border-left:3px solid #ab873a;padding:7px 12px;margin:18px 0 16px;color:#584926;font-size:13px}h1,h2,h3,p{margin:0}h1{font-size:19px}h2{font-size:25px;letter-spacing:-.4px}h3{font-size:17px}.mut,small{color:var(--mut)}.line{margin:8px 0 15px;gap:9px 20px}article{border:1px solid var(--line);background:white}.head{padding:15px 26px;border-bottom:1px solid var(--line);gap:6px}.head b{font-size:17px}.inner{padding:23px 28px}.sub{margin:4px 0 14px;font-size:13px;color:var(--mut)}.tabs{gap:4px;border-bottom:1px solid var(--line)}button,select,input{color:inherit;font:inherit;background:white;border:1px solid #d5deda;padding:6px 12px;border-radius:4px}button,select{cursor:pointer}button:hover{background:#f3f8f6}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--g);outline-offset:2px}.tabs button{padding:12px 16px;text-align:left;border:0;border-radius:0;border-bottom:3px solid transparent;font-weight:600}.tabs small{display:block;font-weight:400}.tabs [aria-pressed=true]{color:var(--g);border-color:var(--g)}.tools{margin:18px 0 10px;gap:10px;font-size:13px}.ctrl{gap:0;background:#eff3f2;border:1px solid #eff3f2;border-radius:4px;padding:2px}.ctrl button{background:transparent;border:none}.ctrl [aria-pressed=true]{background:white;color:var(--g);box-shadow:0 1px 3px #10362b1a;font-weight:650}.note{margin:8px 0 14px;color:#584926;background:#fbf8ed;padding:9px 13px;font-size:13px}.tablebox{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}td,th{border-bottom:1px solid #e3e9e8;padding:12px 15px}th{font-size:13px;background:#f2f6f5;font-weight:550;color:#45615a}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}th:first-child{background:#f2f6f5}td:first-child{font-weight:550}td small{display:block;font-weight:400;font-size:12px}td strong{color:var(--g)}tr:hover td{background-color:#f5f9f7}.dot:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#587da5}.dot.sim:before{background:#327864}.dot.ref:before{background:#946384}.dot.new:before{background:#b3832d}.pos{color:var(--g)}.neg{color:#9c4934}.rail{height:6px;border-radius:2px;background:#ebf0ef;min-width:85px;margin:5px 0}.rail i{display:block;height:100%;background:#488676;border-radius:2px}.rail.ref i{background:#976884}.rail.hist i{background:#6082a6}#details{margin-top:22px}.segments{display:flex;height:16px;gap:2px;margin:14px 0 10px;overflow:hidden;border-radius:3px}.segments span{display:block}.legend{display:flex;gap:8px 28px;flex-wrap:wrap;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;margin-right:6px}.section{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}details{padding:12px 0;border-bottom:1px solid #e2e9e7}summary{cursor:pointer;font-weight:600}details p{max-width:950px;margin:8px 0;color:var(--mut)}footer{padding:14px 0;color:var(--mut);font-size:12px}#protocol{margin-top:15px;font-size:13px}#status{margin-top:8px} .tag{color:var(--g);font-size:12px;background:#edf5f2;padding:3px 7px;border-radius:3px}#details .mut{margin-top:6px;max-width:990px} .col{font-size:13px;color:#596b71}
+@media(max-width:760px){nav,main{padding-left:12px;padding-right:12px}nav{gap:5px 14px;padding-block:10px}nav strong{width:100%}.inner,.head{padding:16px 12px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{padding:9px 10px}.last{margin-left:0}h2{font-size:20px}td,th{padding:10px;font-size:13px}td:first-child,th:first-child{white-space:normal;min-width:132px;max-width:145px}#status{font-size:12px}.tools{gap:8px}.line{gap:7px 13px}.bar{font-size:12px}select{max-width:150px}}
+</style></head>
+<body><header><nav><strong>KnowinRouter</strong><a href="#evaluation">评测对照</a><a href="#runs">实验索引</a><a href="#notes">评测协议</a><a class="last" href="https://github.com/Knowin-29/EKT-Router">代码 ↗</a><a href="https://arxiv.org/abs/2610.33044">论文 ↗</a></nav></header>
+<main><div class="bar">具身问答研究组　/　实验记录　·　论文报告、代码检查和独立实验分开展示。</div>
+<h1>模型评测对照</h1><div class="line"><a href="#probe">ERQA 选择策略</a><a href="#types">按题型复核</a><a href="#depth">深度证据对照</a><a href="#evaluation">六项基准</a><a href="#notes">计分与排除规则</a></div>
+<article><div class="head"><b>KnowinRouter</b><span class="mut"> / Evaluation</span><span class="last col">静态快照　2026-12-21 17:35 · 香港时间</span></div>
+<div class="inner"><h2>具身问答 · 专家与证据选择</h2><p class="sub">六项任务中，完整系统在四项上超过 General 专家。切换标签查看专家选择、消融和通用能力。</p>
+<div class="tabs" id="tabs"></div>
+<div id="protocol"></div>
+<div class="tools"><div class="ctrl" id="modes"></div><label id="sorting">排序　<select id="sort" aria-label="排序"><option value="0">默认顺序</option><option value="1">分数从高到低</option><option value="2">分数从低到高</option></select></label><div class="last"></div><span id="key"></span><button id="download">导出 CSV ↓</button></div>
+<div class="note" id="summary"></div><div class="tablebox"><table id="table" aria-label="评测明细"></table></div>
+<div id="details"></div>
+<div class="section" id="notes"><h3>评测协议与数据来源</h3>
+<details><summary>ERQA · 400 道题如何配对和计分？</summary><p>逐题匹配 ID 与标准答案。历史文件中如有思考结束标记，只计标记后的最终回答。移除句点、去掉前后空白并统一大小写，严格匹配一个选项字母。无法解析的回答按错计。两个模型的历史生成方式不同，分数仅用于选择策略诊断。</p></details>
+<details><summary>交叉验证 · 如何防止重复图片跨折？</summary><p>将使用相同图片内容的题目并入同一连通分量，得到 355 组。五折分组留出，每折只在其余四折上拟合。题干策略取选项前的英文一元和二元词组，用 TF–IDF 与岭回归预测两个模型的得分差。题型策略使用人工题型标签。置信区间对固定的折外预测按媒体组重采样 5,000 次，未计入重新训练的波动。这些结果用于探索，不能作为独立测试成绩。</p></details>
+<details><summary>深度证据 · 如何构造匹配和错配对照？</summary><p>两个冻结的公开模型分别使用原始图像、相同图像的深度摘要、其他图像的同格式摘要。深度来自 Depth Anything V2 Metric Indoor Small，每张图压成 3 × 3 网格。错配从不共享当前题图片内容的图像池中确定性抽取。深度为模型估计，室外场景不保证尺度可靠。该实验未使用 EKT 专家权重。</p></details>
+<details><summary>论文报告 · 哪些分数可以比较？</summary><p>Q1 是六项具身问答原生指标的等权均值。Q2 关闭外部证据，在九个基准比较按题选专家与单一专家。Q3 使用独立消融设置。Q4 覆盖十项通用视觉语言任务。不同协议不做跨表相减。</p></details>
+</div></div></article><footer>KnowinRouter　/　公开评测记录　·　仅含汇总数据，未收录原始样本、私有路径或服务凭据。</footer></main>
+<script>
+const a={"overlap": {"both": 120, "only_8b": 49, "only_9b": 58, "neither": 173}, "policies": {"Qwen3-VL-8B-Instruct": {"hits": 169, "pct": 42.25, "delta_pp": -2.25, "ci95": [-7.455012853470437, 2.7920557729814885], "rescues": 49, "harms": 58, "selected_9b": 0}, "Qwen3.5-9B": {"hits": 178, "pct": 44.5, "delta_pp": 0.0, "ci95": [0.0, 0.0], "rescues": 0, "harms": 0, "selected_9b": 400}, "fixed_train": {"hits": 178, "pct": 44.5, "delta_pp": 0.0, "ci95": [0.0, 0.0], "rescues": 0, "harms": 0, "selected_9b": 400}, "question_text": {"hits": 187, "pct": 46.75, "delta_pp": 2.25, "ci95": [-1.036404360967185, 5.569022588653568], "rescues": 28, "harms": 19, "selected_9b": 232}, "task_type": {"hits": 180, "pct": 45.0, "delta_pp": 0.5, "ci95": [-2.3318640715438472, 3.3766233766233764], "rescues": 16, "harms": 14, "selected_9b": 280}, "oracle": {"hits": 227, "pct": 56.75, "delta_pp": 12.25, "ci95": [9.090909090909092, 15.5], "rescues": 49, "harms": 0, "selected_9b": null}}, "by_type": {"Action Reasoning": [28, 35, 40, 72], "Multi-view Reasoning": [12, 11, 17, 37], "Other": [5, 2, 7, 14], "Pointing": [17, 15, 21, 34], "Spatial Reasoning": [37, 42, 49, 84], "State Estimation": [26, 31, 37, 55], "Task Reasoning": [21, 17, 21, 38], "Trajectory Reasoning": [23, 25, 35, 66]}},audit={
+  "shared_media_across_folds": 0,
+  "distinct_images": 530,
+  "counts": {
+    "all": {
+      "n": 400,
+      "fixed_train": 178,
+      "question_text": 187,
+      "task_type": 180,
+      "oracle": 227,
+      "corrected": 28,
+      "harmed": 19
+    },
+    "both_parsed": {
+      "n": 380,
+      "fixed_train": 178,
+      "question_text": 183,
+      "task_type": 177,
+      "oracle": 219,
+      "corrected": 24,
+      "harmed": 19
+    },
+    "format_failure": {
+      "n": 20,
+      "fixed_train": 0,
+      "question_text": 4,
+      "task_type": 3,
+      "oracle": 8,
+      "corrected": 4,
+      "harmed": 0
+    }
+  }
+}
+,depth=null,progress='等待调度';
+const tabNames={evaluation:['Q1 具身问答','6 项基准'],q2:['Q2 专家选择','9 项 · 无证据'],q3:['Q3 消融','独立协议'],q4:['Q4 通用能力','10 项基准'],probe:['ERQA 回放','400 题 · 五折'],types:['题型明细','8 类问题'],depth:['深度对照','2 模型 × 3 条件'],runs:['实验索引','任务与状态']};
+const $=id=>document.getElementById(id),f=n=>n==null?'—':n.toFixed(2),signed=n=>n==null?'—':(n>0?'+':'')+f(n),col=n=>n>0?'pos':n<0?'neg':'';
+let mode=0,tab,headers,rows,csv;
+function render(){
+ const map={fixed_train:'训练折最佳固定模型',question_text:'仅看题干',task_type:'已知题型',oracle:'事后最优参考'};
+ let title='',notice='',bottom='',modes=['得分 %','较固定模型差值'],legend='<span class="dot hist"> 历史重评　</span><span class="dot sim"> 折外选择　</span><span class="dot ref"> 事后参考</span>';
+ $('tabs').innerHTML=Object.entries(tabNames).map(([k,v])=>'<button data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+v[0]+'<small>'+v[1]+'</small></button>').join('');
+ if(tab==='probe'){
+ title='ERQA · 在同一批历史预测上回放选择策略。每折的固定模型均为 Qwen3.5-9B。';
+ notice='题干策略比固定模型多答对 9 题。配对差值为 +2.25 个百分点，95% 区间跨过零。';
+ headers=['模型 / 选择策略',mode?'差值（百分点）':'答对率 %','答对 / 总数','纠错','退化','差值的 95% 区间','选择 9B'];
+ rows=Object.entries(a.policies).map(([k,p])=>{let type=k==='oracle'?'ref':map[k]?'sim':'hist';return {type,v:p.pct,c:[map[k]||k,mode?signed(p.delta_pp):f(p.pct),p.hits+' / 400',p.rescues,p.harms,'['+p.ci95.map(signed).join(', ')+']',p.selected_9b??'—']}});
+ const labels=['都答对','只有 8B 答对','只有 9B 答对','都答错'],colors=['#367965','#537ba4','#a16b8c','#d3deda'],v=Object.values(a.overlap);
+ bottom='<h3>两份预测的重合与分歧</h3><div class="segments">'+v.map((n,i)=>'<span style="width:'+n/4+'%;background:'+colors[i]+'"></span>').join('')+'</div><div class="legend">'+v.map((n,i)=>'<span><i style="background:'+colors[i]+'"></i>'+labels[i]+'　<b>'+n+'</b></span>').join('')+'</div><p class="mut">9B 有 20 题格式未通过。仅复核两者都能解析的 380 题，题干策略答对 183 题，固定模型答对 178 题。此处保持原折外决策，不重新拟合。</p>';
+ } else if(tab==='types'){
+ modes=['答对率 %','答对题数'];title='按 ERQA 原始题型查看两份历史预测。「至少一个答对」按测试答案事后计算。';notice='模型间的差别也受到解码和答案格式影响。题量较少的类别更易波动。';
+ headers=['原始题型','题量','Qwen3-VL-8B','Qwen3.5-9B','至少一个答对','仅 8B 答对','仅 9B 答对'];
+ rows=Object.entries(a.by_type).map(([k,[x,y,z,n]])=>({type:'hist',v:100*y/n,c:[k,n,...[x,y,z,z-y,z-x].map(t=>mode?t:f(100*t/n))]}));legend='按 9B 答对率排序';
+ } else if(tab==='depth'){
+ title='ERQA · 三种条件使用相同题目和原始图像。配对差值以同一回答模型的无证据条件为基准。';notice=depth?'完整的两模型配对结果已汇总。':'当前状态　'+progress+'。两份逐题结果全部通过覆盖校验后才显示分数。';
+ modes=['答对率 %','较无证据差值'];headers=['模型 / 输入条件','状态',mode?'差值（百分点）':'答对率 %','答对 / 400','纠错','退化','格式失败'];rows=[];
+ for(const model of ['Qwen3-VL-8B-Instruct','Qwen2.5-VL-7B-Instruct'])for(const [k,name] of Object.entries({null:'无证据',depth:'本图深度',shuffled:'错配深度'})){
+ const m=depth?.models[model],s=m?.scores[k],d=m?.[k+'_null'];
+ rows.push({type:'new',v:s?.pct??0,c:[model+' · '+name,m?'已完成':progress,m?(mode?signed(d?.delta_pp??0):f(s.pct)):'—',s?.hits??'—',d?.positive??'—',d?.negative??'—',s?.invalid??'—']})}
+ legend='<span class="dot new"> 新推理</span>';bottom='<p class="mut">独立诊断使用冻结的公开模型，不计入原 EKT-Router 复现进度。</p>';
+ } else if(tab==='evaluation'){
+ modes=['按系统','相对 General'];title='Q1 · 六项具身问答，各列采用对应基准的原生指标，数值越高越好。';legend='<span class="dot ref"> 论文报告</span>';
+ headers=['系统','六项均值','UniEQA','OpenEQA','VSI-Bench','ERQA','RoboVQA','Where2Place'];
+ const matrix=[["EKT-Router", 71.6, 58.1, 64.1, 46.5, 63.0, 65.0], ["Qwen3-VL-8B-Instruct", null, null, 61.2, 42.8, 55.3, 63.0], ["InternVL3.5-14B", 70.6, null, 60.5, null, null, null], ["Pelican1.0-VL-7B", 70.3, 57.2, null, null, 62.6, null], ["Gemini-2.5-Pro", 60.6, null, null, null, null, 49.6], ["MiMo-Embodied-7B", null, null, null, null, null, 63.6], ["OpenAI o3", null, null, 57.8, 41.5, 52.2, null], ["Qwen-VL-Max", null, 52.2, null, null, null, null], ["InternVL3-38B", null, null, null, 41.7, null, null], ["GPT-4o", null, 51.1, null, null, null, null]];
+ if(mode===0){
+ rows=matrix.map(([name,...v])=>({type:'ref',v:v[3]??-1,c:[name,v.includes(null)?'—':(v.reduce((x,y)=>x+y)/6).toFixed(1),...v.map(y=>y==null?'—':y.toFixed(1))]}));
+ notice='EKT-Router 等权均值 61.4。外部模型的测评条件和覆盖范围不同，缺少结果以横线标记。';
+ legend='排序依据为 ERQA 分数';bottom='<p class="mut">原始图表中缺失的项目不作插补。Qwen3-VL-8B-Instruct 为基础模型。General 经过持续预训练，点击「相对 General」查看同协议差值。</p>';
+ }else{
+ const diff=[-3.37,-2.43,2.94,3.75,7.78,2.00];
+ headers=['基准','完整系统','相对 General 的差值','结果'];rows=diff.map((d,i)=>({type:d>0?'sim':'ref',v:d,c:[['UniEQA','OpenEQA','VSI-Bench','ERQA','RoboVQA','Where2Place'][i],matrix[0][i+1].toFixed(1),signed(d),d>0?'提升':'下降']}));
+ notice='六项平均 +1.78 分。RoboVQA 提升最大，UniEQA 和 OpenEQA 上 General 更好。';legend='按相对 General 的差值排序';
+ }
+ } else if(tab==='q2'){
+ modes=[];title='Q2 · 全部关闭知识与感知工具，比较按题选择和始终使用同一位专家。';notice='六项具身问答加 Cosmos、RefSpatial 和 VABench-Point。95% 区间按媒体分组估计。';legend='论文报告';
+ headers=['选择策略','九项均值','相比固定专家','差值的 95% 区间'];rows=[['按题选择','60.24','+1.75','[+1.25, +2.26]'],['最佳固定专家','58.49','—','—']].map(c=>({type:'ref',c}));
+ } else if(tab==='q3'){
+ modes=[];title='Q3 · 原始消融设置，以本表的完整系统为参照。';notice='移除两类证据后得分 55.8。单独恢复知识增加 1.6，单独恢复感知增加 2.1，同时恢复增加 4.4。';legend='论文报告';
+ headers=['变体','得分','相比完整系统','改变的部分'];rows=[['完整系统',60.2,'参照'],['移除路由器',54.1,'专家分配'],['随机路由',52.4,'专家分配'],['移除知识',57.9,'证据'],['移除感知',57.4,'证据'],['移除两类证据',55.8,'证据'],['启发式标签',58.3,'监督'],['联合端到端训练',57.1,'训练'],['联合更新专家',56.2,'训练']].map(([n,v,s])=>({type:'ref',v,c:[n,v.toFixed(1),signed(v-60.2),s]}));
+ bottom='<p class="mut">这组消融无法单独估计交互项或验证器的贡献。请勿将 60.2 与其他表中的均值直接相减。</p>';
+ } else if(tab==='q4'){
+ modes=['全表','推理','文档与文字','幻觉'];title='Q4 · 十项通用视觉语言任务。各任务采用原生指标，均值按任务等权。';notice='EKT-Router 十项均值为 74.7。基础模型的三项评测使用不同解码设置，暂不列入此表。';legend='按十项均值排序';
+ const cols=['MMBench','MMStar','MMMU','AI2D','MathVista','TextVQA','ChartQA','DocVQA','HallusionBench','POPE'],[l,r]=[[0,10],[0,5],[5,8],[8,10]][mode];headers=['系统','十项均值',...cols.slice(l,r)];rows=[["EKT-Router", 81.9, 63.2, 57.8, 84.3, 61.5, 83.9, 84.2, 93.8, 47.9, 88.3, 74.7], ["InternVL2.5-8B", 82.2, 62.8, 56.0, 84.5, 64.4, 78.2, 84.7, 92.9, 49.3, 88.5, 74.4], ["Qwen2-VL-7B", 80.5, 60.7, 54.1, 83.0, 58.2, 84.3, 83.0, 93.9, 42.4, 87.3, 72.7], ["InternVL2-8B", 79.4, 61.5, 51.2, 83.8, 58.3, 77.4, 83.3, 91.6, 45.0, 86.4, 71.8], ["LLaVA-OV-7B", 80.8, 61.7, 48.8, 82.0, 63.2, 77.6, 80.0, 87.5, 47.3, 87.5, 71.6], ["MiniCPM-V2.6", 78.0, 57.5, 49.8, 82.1, 60.6, 80.1, 79.3, 90.5, 48.1, 87.0, 71.3], ["Cambrian-8B", 75.9, 57.6, 42.7, 79.7, 49.0, 71.7, 73.3, 77.8, 41.6, 86.5, 65.6], ["SpatialRGPT-7B", 72.3, 52.8, 43.5, 74.6, 49.1, 70.5, 68.4, 78.0, 41.0, 85.7, 63.6], ["LEO-7B", 70.8, 51.4, 41.7, 72.0, 47.3, 68.8, 66.7, 76.5, 39.5, 84.9, 62.0], ["ManipVQA-7B", 69.5, 50.2, 40.3, 71.5, 46.8, 67.0, 65.3, 75.2, 38.8, 83.7, 60.8], ["SpatialBot-3B", 58.2, 39.1, 31.4, 56.7, 35.0, 50.2, 48.1, 56.3, 36.2, 81.5, 49.3]].map(([n,...v])=>({type:'ref',v:v[10],c:[n,v[10].toFixed(1),...v.slice(l,r).map(t=>t.toFixed(1))]}));
+ } else {
+ title='按研究问题跟踪各阶段。历史数据的重新评分与新推理分别验收。';notice='快照只反映上方时间点的状态。';legend='';modes=[];headers=['实验','状态','规模','验收依据'];
+ rows=[['ERQA · 预测重评','已复核','400 题','题号、答案、媒体摘要'],['按题选模型 · 历史诊断','已复核','355 个媒体组','五折留出与格式复核'],['深度证据 · 新推理',progress,'2,400 份回答计划','按模型、题号和证据条件配对'],['原版 EKT-Router','等待权重','六项基准','三名专家、路由器、评分协议'],['联合选择与证据核验','待实验','同一预算','配对差值与不确定性'],['控制器实现检查','已复核','32 项测试','1,245,323 个参数 · 63 条路线 · 最多 3 次调用、8 个子集']].map(c=>({type:c[1]==='已复核'?'sim':'new',v:0,c}));
+ }
+ $('modes').innerHTML=modes.map((x,i)=>'<button data-mode="'+i+'" aria-pressed="'+(i===mode)+'">'+x+'</button>').join('');$('modes').style.display=modes.length?'flex':'none';$('sorting').style.display=modes.length?'':'none';
+ $('key').innerHTML=legend;$('protocol').textContent=title;$('summary').textContent=notice;$('details').innerHTML=bottom;
+ if(modes.length&&$('sort').value!=='0')rows.sort((x,y)=>x.v===-1&&tab==='evaluation'&&!mode?(y.v===-1?0:1):y.v===-1&&tab==='evaluation'&&!mode?-1:(x.v-y.v)*($('sort').value==='1'?-1:1));
+ $('table').innerHTML='<thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.c.map((x,j)=>'<td class="'+(!j?'dot '+r.type:'')+'">'+(j===1&&tab==='probe'?'<strong class="'+col(mode?Number(x):0)+'">'+x+'</strong>'+(!mode?'<div class="rail '+r.type+'"><i style="width:'+r.v+'%"></i></div>':''):x)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ csv=[headers,...rows.map(r=>r.c)].map(l=>l.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+}
+function route(){const k=location.hash.slice(1);if(k==='notes'){$('notes').scrollIntoView();return}tab=k==='paper'?'evaluation':Object.hasOwn(tabNames,k)?k:'evaluation';mode=0;$('sort').value='0';render();window.scrollTo(0,0)}
+$('tabs').onclick=e=>{const el=e.target.closest('button');if(el)location.hash=el.dataset.tab};$('sort').onchange=render;$('modes').onclick=e=>{if(e.target.tagName==='BUTTON'){mode=+e.target.dataset.mode;render()}};
+$('download').onclick=()=>{let el=document.createElement('a');el.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));el.download='KnowinRouter-'+tab+'.csv';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),1000)};
+window.onhashchange=route;tab='evaluation';render();route();
+</script></body></html>
